@@ -1,0 +1,51 @@
+<h2 class="subtitulo">Listado de Relojes</h2>
+<div *ngIf="listaRelojes.length>0">
+    <form [formGroup]="busquedaForm" (ngSubmit)="consultarRelojes()">
+        <select style="width: 49%;" class="form-select form-select-lg float-start" formControlName="Caracteristica">
+            <option value="" disabled selected>Caracteristica</option>
+            <option>ID</option>
+            <option>Marca</option>
+            <option>Modelo</option>
+            <option>Mecanismo</option>
+            <option>Resistencia al agua</option>
+            <option>Descripcion</option>
+            <option>Cantidad</option>
+            <option>Precio</option>
+        </select>
+        <input style="width: 49%;" formControlName="Busqueda" type="text" class="form-control form-control-lg float-end" placeholder="Busqueda">
+        <button type="submit" [disabled]="busquedaForm.invalid" class="btn btn-primary btn-lg mt-1 mb-1 float-end">Buscar</button>
+    </form>
+    <button class="btn btn-dark btn-lg mt-1 mb-1 float-start" (click)="listadoCompleto()">Listado Completo</button>
+    <table class="table table-dark table-striped text-center">
+        <thead>
+            <tr>
+                <th class="encabezado" scope="col">ID</th>
+                <th class="encabezado" scope="col">Marca</th>
+                <th class="encabezado" scope="col">Modelo</th>
+                <th class="encabezado" scope="col">Mecanismo</th>
+                <th class="encabezado" scope="col">Resistencia al agua</th>
+                <th class="encabezado" scope="col">Descripcion</th>
+                <th class="encabezado" scope="col">Cantidad</th>
+                <th class="encabezado" scope="col">Precio</th>
+                <th class="encabezado" scope="col">Comprar</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let reloj of listaRelojes">
+                <td class="datos">{{reloj._id}}</td>
+                <td class="datos">{{reloj.Marca}}</td>
+                <td class="datos">{{reloj.Modelo}}</td>
+                <td class="datos">{{reloj.Mecanismo}}</td>
+                <td class="datos" *ngIf="reloj.Resistencia_al_agua">Si</td>
+                <td class="datos" *ngIf="!reloj.Resistencia_al_agua">No</td>
+                <td class="datos">{{reloj.Descripcion}}</td>
+                <td class="datos">{{reloj.Cantidad}}</td>
+                <td class="datos">{{reloj.Precio}}€</td>
+                <td>
+                    <i [routerLink]="['/crear-compra',reloj._id]" class="fa-solid fa-cart-shopping fa-2x text-success" title="Comprar"></i>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<h3 style="text-align: center; margin-top: 50px;" *ngIf="listaRelojes.length==0">No hay relojes</h3>

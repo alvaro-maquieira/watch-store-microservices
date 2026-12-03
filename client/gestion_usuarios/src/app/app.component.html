@@ -1,0 +1,20 @@
+<div class="container-fluid mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h1 class="titulo">Usuarios</h1>
+                    <button routerLink="/crear-usuario" (click)="mostrar=false" class="btn btn-success btn-lg">Crear Usuario</button>
+                    <button routerLink="/" style="position: absolute;left: 20px;" class="btn btn-primary btn-lg" (click)="mostrar=true">Consultar Usuarios</button>
+                    <button routerLink="/eliminar-usuario" style="position: absolute;right: 20px;" (click)="mostrar=false" class="btn btn-danger btn-lg">Eliminar Usuario</button>
+                    <form *ngIf="mostrar" [formGroup]="form" (ngSubmit)="consultarRol()">
+                        <input style="width: 50%;" type="text" class="form-control form-control-lg mt-5 offset-lg-3 text-center" formControlName="ID_Usuario" placeholder="Introduzca su ID de administrador">
+                        <h5 *ngIf="consulta" class="text-danger mt-1"><strong>El usuario debe ser un administrador</strong></h5>
+                        <button [disabled]="form.invalid" type="submit" class="btn btn-primary btn-lg mt-1">Ver Usuarios</button>
+                    </form>
+                    <router-outlet></router-outlet>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

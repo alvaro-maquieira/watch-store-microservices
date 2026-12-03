@@ -1,0 +1,43 @@
+<h2 class="subtitulo">{{titulo}}</h2>
+<form class="mt-4" [formGroup]="relojForm" (ngSubmit)="gestionarReloj()">
+    <input style="width: 50%;" type="text" formControlName="ID_Usuario" class="form-control form-control-lg offset-lg-3 text-center" placeholder="Introduzca su ID de usuario">
+    <h5 *ngIf="mostrar" class="text-danger">El usuario debe ser un administrador</h5>
+    <div *ngIf="titulo!=='Eliminar Reloj'">
+        <div style="display: flex; gap: 20px;" class="mt-4">
+            <label style="flex: 1;" for="1" class="etiqueta">Marca</label>
+            <label style="flex: 1;" for="2" class="etiqueta">Modelo</label>
+            <label style="flex: 1;" for="6" class="etiqueta ">Cantidad</label>
+            <label style="flex: 1;" for="7" class="etiqueta ">Precio</label>
+        </div>
+        <div style="display: flex; gap: 20px;">
+            <input style="flex: 1;" id="1" type="text" formControlName="Marca" class="form-control form-control-lg" placeholder="Marca">
+            <input style="flex: 1;" id="2" type="text" formControlName="Modelo" class="form-control form-control-lg" placeholder="Modelo">
+            <input style="flex: 1;" type="number" id="6" formControlName="Cantidad" class="form-control form-control-lg" placeholder="Cantidad">
+            <input style="flex: 1;" type="number" id="7" formControlName="Precio" class="form-control form-control-lg" placeholder="Precio">
+        </div>
+        <div style="display: flex; gap: 20px;" class="mt-5">
+            <label style="flex: 18;" for="3" class="etiqueta ">Mecanismo</label>
+            <label style="flex: 23;" for="4" class="etiqueta">Resistencia al agua</label>
+            <label style="flex: 69;" for="5" class="etiqueta">Descripcion</label>
+        </div>
+        <div style="display: flex; gap: 20px;">
+            <select style="flex: 16;" id="3" class="form-select form-select-lg" formControlName="Mecanismo">
+                <option value="" disabled selected>Mecanismo</option>
+                <option>Cuarzo</option>
+                <option>Automatico</option>
+                <option>Mecanico</option>
+                <option>Solar</option>
+            </select>
+            <select style="flex: 16;" id="4" class="form-select form-select-lg" formControlName="Resistencia_al_agua">
+                <option value="" disabled selected>Resistencia al agua</option>
+                <option>Si</option>
+                <option>No</option>
+            </select>
+            <input style="flex: 67;" id="5" type="text" formControlName="Descripcion" class="form-control form-control-lg" placeholder="Descripcion">
+        </div>
+    </div>
+    <button *ngIf="titulo==='Crear Reloj'" type="submit" [disabled]="relojForm.invalid" class="btn btn-success btn-lg mt-3">Aceptar</button>
+    <button *ngIf="titulo==='Editar Reloj'" type="submit" [disabled]="relojForm.invalid" class="btn btn-primary btn-lg mt-3">Editar</button>
+    <button *ngIf="titulo==='Eliminar Reloj'" type="submit" [disabled]="relojForm.invalid" class="btn btn-danger btn-lg mt-3">Eliminar</button>
+</form>
+<button *ngIf="titulo!=='Crear Reloj'" routerLink="/listar-relojes" class="btn btn-secondary btn-lg mt-3">Volver</button>

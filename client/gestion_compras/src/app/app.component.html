@@ -1,0 +1,26 @@
+<div class="container-fluid mt-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h1 class="titulo">Compras</h1>
+                    <div style="display: flex;gap: 200px;justify-content: center;">
+                        <button routerLink="/" (click)="(mostrar=true)&&(navegar=1)&&(consulta=false)" class="btn btn-primary btn-lg col-lg-3">Listado de Compras</button>
+                        <button routerLink="/" (click)="(mostrar=true)&&(navegar=2)&&(consulta=false)" class="btn btn-warning btn-lg col-lg-3">Listado de Relojes</button>
+                    </div>
+                    <div style="display: block; margin-top: 30px;">
+                        <form *ngIf="mostrar" [formGroup]="form" (ngSubmit)="consultarRol()">
+                            <input style="width: 50%;" type="text" class="form-control form-control-lg offset-lg-3 mt-2 text-center" formControlName="ID_Usuario" placeholder="Introduzca su ID de Usuario">
+                            <h5 *ngIf="consulta" class="text-danger mt-1"><strong>El usuario debe ser un cliente</strong></h5>
+                            <button *ngIf="navegar==1" type="submit" class="btn btn-primary btn-lg mt-1">Ver Compras</button>
+                            <button *ngIf="navegar==2" type="submit" class="btn btn-warning btn-lg mt-1">Ver Relojes</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="card-body text-center">
+                    <router-outlet></router-outlet>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

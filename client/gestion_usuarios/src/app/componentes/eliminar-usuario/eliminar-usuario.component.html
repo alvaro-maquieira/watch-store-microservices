@@ -1,0 +1,5 @@
+<h2 class="subtitulo mt-5">Eliminar Usuario</h2>
+<form [formGroup]="form" (ngSubmit)="eliminarUsuario()">
+    <input style="width: 50%;" type="text" class="form-control form-control-lg offset-lg-3 text-center" formControlName="ID_Usuario" placeholder="Introduzca su ID">
+    <button [disabled]="form.invalid" type="submit" class="btn btn-danger btn-lg mt-1">Eliminar</button>
+</form>

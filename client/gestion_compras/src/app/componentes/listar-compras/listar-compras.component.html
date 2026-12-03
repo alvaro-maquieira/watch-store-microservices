@@ -1,0 +1,48 @@
+<h2 class="subtitulo">Listado de Compras</h2>
+<div *ngIf="listaCompras.length>0">
+    <form [formGroup]="busquedaForm" (ngSubmit)="consultarCompras()">
+        <select style="width: 49%;" class="form-select form-select-lg float-start" formControlName="Caracteristica">
+            <option value="" disabled selected>Caracteristica</option>
+            <option>ID de Compra</option>
+            <option>ID de Articulo</option>
+            <option *ngIf="id==='Mostrar todas las compras'">ID de Cliente</option>
+            <option>Cantidad</option>
+            <option>Existencias</option>
+            <option>Nombre del comprador</option>
+            <option>Direccion de envio</option>
+        </select>
+        <input style="width: 49%;" formControlName="Busqueda" type="text" class="form-control form-control-lg float-end" placeholder="Busqueda">
+        <button type="submit" [disabled]="busquedaForm.invalid" class="btn btn-primary btn-lg mt-1 mb-1 float-end">Buscar</button>
+    </form>
+    <button class="btn btn-dark btn-lg mt-1 mb-1 float-start" (click)="listadoCompleto()">Listado Completo</button>
+    <table class="table table-dark table-striped text-center">
+        <thead>
+            <tr>
+                <th class="encabezado" scope="col">ID de Compra</th>
+                <th class="encabezado" scope="col">ID de Articulo</th>
+                <th class="encabezado" scope="col">ID de Cliente</th>
+                <th class="encabezado" scope="col">Cantidad</th>
+                <th class="encabezado" scope="col">Existencias</th>
+                <th class="encabezado" scope="col">Nombre del comprador</th>
+                <th class="encabezado" scope="col">Direccion de envio</th>
+                <th class="encabezado" scope="col">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let compra of listaCompras">
+                <td class="datos">{{compra._id}}</td>
+                <td class="datos">{{compra.ID_Articulo}}</td>
+                <td class="datos">{{compra.ID_Cliente}}</td>
+                <td class="datos">{{compra.Cantidad}}</td>
+                <td class="datos">{{compra.Existencias}}</td>
+                <td class="datos">{{compra.Nombre_comprador}}</td>
+                <td class="datos">{{compra.Direccion_envio}}</td>
+                <td>
+                    <i [routerLink]="['/editar-compra',compra._id]" class="fa-solid fa-pen-to-square fa-2x text-primary" title="Editar"></i>
+                    <i [routerLink]="['/eliminar-compra',compra._id]" class="fa-solid fa-trash fa-2x text-danger" title="Eliminar"></i>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<h3 style="text-align: center; margin-top: 50px;" *ngIf="listaCompras.length==0">No hay compras</h3>

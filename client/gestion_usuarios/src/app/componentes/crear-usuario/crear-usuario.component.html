@@ -1,0 +1,20 @@
+<h2 *ngIf="idUsuario===''" class="subtitulo mt-5">{{titulo}}</h2>
+<form *ngIf="idUsuario===''" [formGroup]="form" (ngSubmit)="crearUsuario()">
+    <input style="width: 50%;" *ngIf="titulo==='Editar Usuario'" type="text" class="form-control form-control-lg offset-lg-3 mb-1 text-center" formControlName="ID_Usuario" placeholder="Introduzca su ID de administrador">
+    <h5 *ngIf="mostrarError" class="text-danger mb-1">El usuario debe ser un administrador</h5>
+    <select style="width: 50%;" class="form-select form-select-lg offset-lg-3 text-center" formControlName="Rol">
+        <option value="" disabled selected>Rol</option>
+        <option>Administrador</option>
+        <option>Cliente</option>
+    </select>
+    <button *ngIf="titulo==='Crear Usuario'" [disabled]="form.invalid" type="submit" class="btn btn-success btn-lg mt-1">Crear</button>
+    <button *ngIf="titulo==='Editar Usuario'" [disabled]="form.invalid" type="submit" class="btn btn-primary btn-lg mt-1">Editar</button>
+</form>
+<button *ngIf="titulo==='Editar Usuario'" routerLink="/listar-usuarios" class="btn btn-secondary btn-lg mt-1">Volver</button>
+<div *ngIf="idUsuario!==''">
+    <h3 class="idUsuario mt-5">Usuario creado</h3>
+    <span class="idUsuario">ID: </span>
+    <span class="idUsuario text-success">{{idUsuario}} </span>
+    <button (click)="copiarId()" class="btn btn-dark mb-3">Copiar</button>
+</div>
+<button *ngIf="idUsuario!==''" routerLink="/" class="btn btn-success">Confirmar</button>

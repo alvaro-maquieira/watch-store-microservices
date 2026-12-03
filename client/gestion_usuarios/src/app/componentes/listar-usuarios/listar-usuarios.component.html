@@ -1,0 +1,29 @@
+<h2 class="subtitulo mt-5">Listado de usuarios</h2>
+<form [formGroup]="form" (ngSubmit)="consultarUsuarios()">
+    <select style="width: 49%;" class="form-select form-select-lg float-start" formControlName="Caracteristica">
+        <option value="" disabled selected>Caracteristica</option>
+        <option>ID</option>
+        <option>Rol</option>
+    </select>
+    <input style="width: 49%;" formControlName="Busqueda" type="text" class="form-control form-control-lg float-end" placeholder="ID">
+    <button type="submit" [disabled]="form.invalid" class="btn btn-primary btn-lg mt-1 mb-1 float-end">Buscar</button>
+</form>
+<button class="btn btn-dark btn-lg mt-1 mb-1 float-start" (click)="listadoCompleto()">Listado Completo</button>
+<table class="table table-dark table-striped text-center">
+    <thead>
+        <tr>
+            <th class="encabezado" scope="col">ID</th>
+            <th class="encabezado" scope="col">Rol</th>
+            <th class="encabezado" scope="col">Editar</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let usuario of listaUsuarios">
+            <td class="datos">{{usuario._id}}</td>
+            <td class="datos">{{usuario.Rol}}</td>
+            <td>
+                <i [routerLink]="['/editar-usuario',usuario._id]" class="fa-solid fa-pen-to-square fa-2x text-primary" title="Editar"></i>
+            </td>
+        </tr>
+    </tbody>
+</table>

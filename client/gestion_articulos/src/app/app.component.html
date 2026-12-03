@@ -1,0 +1,23 @@
+<div class="container-fluid mt-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h1 class="titulo">Relojes</h1>
+                    <button style="display: inline; position: relative; right: 92px" class="btn btn-primary btn-lg" (click)="mostrar=true" routerLink="/">Consultar Relojes</button>
+                    <button style="display: inline; position: relative; left: 43px" class="btn btn-success btn-lg" (click)="mostrar=false" routerLink="/crear-reloj">Nuevo Reloj</button>
+                    <div style="display: block; margin-top: 30px;">
+                        <form *ngIf="mostrar" [formGroup]="form" (ngSubmit)="consultarRol()">
+                            <input style="width: 50%;" type="text" class="form-control form-control-lg offset-lg-3 mt-2 text-center" formControlName="ID_Usuario" placeholder="Introduzca su ID de Usuario">
+                            <h5 *ngIf="consulta" class="text-danger mt-1"><strong>El usuario debe ser un administrador</strong></h5>
+                            <button type="submit" class="btn btn-primary btn-lg mt-1">Ver Relojes</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="card-body text-center">
+                    <router-outlet></router-outlet>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

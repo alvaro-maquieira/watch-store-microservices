@@ -1,0 +1,20 @@
+<h2 class="subtitulo">{{titulo}}</h2>
+<form class="mt-4" [formGroup]="compraForm" (ngSubmit)="gestionarCompra()">
+    <input style="width: 50%;" type="text" formControlName="ID_Cliente" class="form-control form-control-lg offset-lg-3 text-center" placeholder="Introduzca su ID de cliente">
+    <h5 *ngIf="mostrar1" class="text-danger">El usuario debe ser un cliente</h5>
+    <div style="display: flex; gap: 20px;" class="mt-4">
+        <label *ngIf="titulo==='Crear Compra'" style="flex: 1;" for="1" class="etiqueta">Cantidad</label>
+        <label *ngIf="titulo!=='Eliminar Compra'" style="flex: 1;" for="2" class="etiqueta">Nombre del comprador</label>
+        <label *ngIf="titulo!=='Eliminar Compra'" style="flex: 1;" for="3" class="etiqueta">Direccion para el envio</label>
+    </div>
+    <div style="display: flex; gap: 20px;">
+        <input *ngIf="titulo==='Crear Compra'" style="flex: 1;" id="1" type="number" formControlName="Cantidad" class="form-control form-control-lg" placeholder="Cantidad">
+        <input *ngIf="titulo!=='Eliminar Compra'" style="flex: 1;" id="2" type="text" formControlName="Nombre_comprador" class="form-control form-control-lg" placeholder="Nombre del comprador">
+        <input *ngIf="titulo!=='Eliminar Compra'" style="flex: 1;" id="3" type="text" formControlName="Direccion_envio" class="form-control form-control-lg" placeholder="Direccion para el envio">
+    </div>
+        <button *ngIf="titulo==='Crear Compra'" type="submit" [disabled]="compraForm.invalid" class="btn btn-success btn-lg mt-3">Comprar</button>
+        <button *ngIf="titulo==='Editar Compra'" type="submit" [disabled]="compraForm.invalid" class="btn btn-primary btn-lg mt-3">Editar</button>
+        <button *ngIf="titulo==='Eliminar Compra'" type="submit" [disabled]="compraForm.invalid" class="btn btn-danger btn-lg mt-3">Eliminar</button>
+</form>
+<button *ngIf="titulo==='Crear Compra'" routerLink="/listar-relojes" class="btn btn-secondary btn-lg mt-3">Volver</button>
+<button *ngIf="titulo!=='Crear Compra'" [routerLink]="['/listar-compras',clienteID]" class="btn btn-secondary btn-lg mt-3">Volver</button>
